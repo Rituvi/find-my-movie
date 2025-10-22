@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Find My Movie - Cast Search</title>
+    <meta name="description" content="Search for movies by cast members and get detailed information about actors and their filmography using The Movie Database API.">
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-film"></i>
+                    <h1>Find My Movie</h1>
+                </div>
+                <nav class="nav">
+                    <a href="index.html" class="nav-link">
+                        <i class="fas fa-search"></i>
+                        Movie Search
+                    </a>
+                    <a href="cast-search.html" class="nav-link active">
+                        <i class="fas fa-users"></i>
+                        Cast Search
+                    </a>
+                    <button id="api-key-btn" class="api-key-btn">
+                        <i class="fas fa-key"></i>
+                        API Key
+                    </button>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main">
+        <div class="container">
+            <!-- Hero Section -->
+            <section class="hero">
+                <div class="hero-content">
+                    <h2 class="hero-title">Find Movies by Cast</h2>
+                    <p class="hero-subtitle">Search for movies featuring your favorite actors and actresses!</p>
+                </div>
+            </section>
+
+            <!-- Search Section -->
+            <section class="search-section">
+                <div class="search-container">
+                    <div class="search-box">
+                        <input 
+                            type="text" 
+                            id="cast-search" 
+                            placeholder="Enter actor/actress name (e.g., Brad Pitt)..." 
+                            class="search-input"
+                            autocomplete="off"
+                        >
+                        <button id="cast-search-btn" class="search-btn">
+                            <i class="fas fa-search"></i>
+                            Find Movies by Cast
+                        </button>
+                    </div>
+                    
+                    <div class="search-suggestions" id="search-suggestions"></div>
+                </div>
+            </section>
+
+            <!-- Loading Section -->
+            <section class="loading-section" id="loading-section" style="display: none;">
+                <div class="loading-spinner">
+                    <div class="spinner"></div>
+                    <p>Searching for cast members...</p>
+                </div>
+            </section>
+
+            <!-- Results Section -->
+            <section class="results-section" id="results-section" style="display: none;">
+                <div class="results-header">
+                    <h3 id="results-title">Search Results</h3>
+                    <div class="results-count" id="results-count"></div>
+                </div>
+                <div class="results-grid" id="results-grid"></div>
+            </section>
+
+            <!-- Error Section -->
+            <section class="error-section" id="error-section" style="display: none;">
+                <div class="error-content">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    <h3>Oops! Something went wrong</h3>
+                    <p id="error-message">An error occurred while searching for cast members.</p>
+                    <button id="retry-btn" class="retry-btn">Try Again</button>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Cast Details Modal -->
+    <div class="modal" id="cast-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modal-title">Cast Details</h2>
+                <button class="close-btn" id="close-cast-modal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body" id="modal-body">
+                <!-- Cast details will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- API Key Modal -->
+    <div class="modal" id="api-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Configure API Key</h2>
+                <button class="close-btn" id="close-api-modal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="api-key-form">
+                    <div class="api-key-info">
+                        <p>To use this app, you need a free API key from The Movie Database (TMDb).</p>
+                    </div>
+                    
+                    <div class="api-key-steps">
+                        <h4>How to get your API key:</h4>
+                        <ol>
+                            <li>Visit <a href="https://www.themoviedb.org/settings/api" target="_blank">TMDb API Settings</a></li>
+                            <li>Create an account or log in</li>
+                            <li>Request an API key</li>
+                            <li>Copy your API key and paste it below</li>
+                        </ol>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="api-key-input">API Key:</label>
+                        <input 
+                            type="text" 
+                            id="api-key-input" 
+                            class="api-key-input" 
+                            placeholder="Enter your TMDb API key..."
+                        >
+                    </div>
+                    
+                    <button id="save-api-key" class="save-btn">Save API Key</button>
+                    <div id="api-key-status" class="api-key-status" style="display: none;"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <p>&copy; 2024 Find My Movie. Built with TMDb API.</p>
+                <p>Data provided by <a href="https://www.themoviedb.org/" target="_blank">The Movie Database</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="cast-search.js"></script>
+</body>
+</html>
